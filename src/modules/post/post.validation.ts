@@ -31,3 +31,46 @@ export const createPostSchema = {
         }
     })
 }
+export const updatePost = {
+
+    body :z.strictObject({
+        content: z.string().min(1).trim().optional(),
+        attachments: z.array(generalRules.file).optional(),
+
+        allowComment: z.enum(AllowEnum).default(AllowEnum.allow),
+        availability: z.enum(AvailabilityEnum).default(AvailabilityEnum.public),
+        tags: z.array(generalRules.id).optional(),
+        removeTags:z.array(generalRules.id).optional(),
+        removeFiles:z.array(generalRules.file).optional()
+    }),
+    params:z.strictObject({
+        postId:generalRules.id
+    })
+
+}
+export const getonePost = {
+      params:z.strictObject({
+        postId:generalRules.id
+    })
+}
+export const deletePost = {
+      params:z.strictObject({
+        postId:generalRules.id
+    })
+}
+export const getPosts = {
+    query:z.object({
+       page:z.number().optional(),
+        limit:z.number().optional()
+    })
+}
+export const likePost = {
+  
+     params:z.strictObject({
+        postId:generalRules.id
+    }),
+    query:z.object({
+       flag:z.string().optional()
+    })
+
+}

@@ -1,5 +1,6 @@
 import { createClient, RedisClientType } from "redis"
 import { urlRedis } from "../../config/env.servie.js"
+import { Types } from "mongoose"
 
 export class redisService{
     private readonly redisClient :RedisClientType
@@ -61,6 +62,47 @@ async updateIfExist ({key,value,ex}:{key:any,value:any,ex:number}){
     await this.redisClient.set(key,value,{ EX:ex }):
     await this.redisClient.set(key,value)
     }
+}
+
+
+key(userId: Types.ObjectId) {
+    return `user:FCM:${userId}`;
+}
+
+async addFCM(
+    { userId, FCMToken }: { userId: Types.ObjectId, FCMToken: string }
+) {
+    return await this.redisClient.sAdd(
+        this.key(userId),
+        FCMToken
+    );
+}
+
+async removeFCM(
+    { userId, FCMToken }: { userId: Types.ObjectId, FCMToken: string }
+) {
+    return await this.redisClient.sRem(
+        this.key(userId),
+        FCMToken
+    );
+}
+
+async getFCMs(userId: Types.ObjectId) {
+    return await this.redisClient.sMembers(
+        this.key(userId)
+    );
+}
+
+async hasFCMs(userId: Types.ObjectId) {
+    return await this.redisClient.sCard(
+        this.key(userId)
+    );
+}
+
+async removeFCMUser(userId: Types.ObjectId) {
+    return await this.redisClient.del(
+        this.key(userId)
+    );
 }
 
 }

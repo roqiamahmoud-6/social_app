@@ -67,13 +67,13 @@ export class s3service{
         ACL=ObjectCannedACL.private,
         path="general",
         files,
-        storeType,
+        storeType=StoreEnum.memory,
         islarge=false
     }:{
         ACL?:ObjectCannedACL,
         path?:string,
         files:Express.Multer.File[],
-        storeType?:StoreEnum.memory| undefined,
+        storeType?:StoreEnum.memory,
         islarge?:boolean
     }){
         let keys

@@ -13,7 +13,12 @@ export const validation = (schema: schematype) => {
             if (!schema[key]) continue;
 
             const result = schema[key]?.safeParse(req[key]);
-
+            if(req.files){
+                req.body.attachments=req.files
+            }
+            if(req.file){
+                req.body.attachments=req.file
+            }
             if (!result.success) {
                 resultError.push(...result.error.issues);
             }

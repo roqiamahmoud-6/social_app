@@ -41,6 +41,24 @@ class NotificationService {
             },
         });
     }
+    async sendNotifications({
+        tokens,
+        data,
+    }: {
+        tokens: string[];
+        data: {
+            title: string;
+            body: string;
+        };
+    }) {
+        return await getMessaging(this.client).sendEachForMulticast({
+            tokens,
+            notification: {
+                title: data.title,
+                body: data.body,
+            },
+        });
+    }
 }
 
 export default new NotificationService();
