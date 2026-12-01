@@ -19,7 +19,7 @@ export declare class s3service {
         ACL?: ObjectCannedACL;
         path?: string;
         files: Express.Multer.File[];
-        storeType?: StoreEnum.memory | undefined;
+        storeType?: StoreEnum.memory;
         islarge?: boolean;
     }): Promise<(string | undefined)[]>;
     getFile(Key: string): Promise<import("@aws-sdk/client-s3").GetObjectCommandOutput>;

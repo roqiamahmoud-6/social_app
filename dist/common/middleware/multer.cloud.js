@@ -2,15 +2,17 @@ import multer from "multer";
 import AppError from "../utilis/globalErrorHandling.js";
 import { multerEnum, StoreEnum } from "../utilis/enum.js";
 import { tmpdir } from "node:os";
-const multerCloud = ({ customTypes = multerEnum.image, storeType = StoreEnum.memory }) => {
-    const storage = StoreEnum.memory ? multer.memoryStorage() : multer.diskStorage({
-        destination: tmpdir,
-        filename: (req, file, cb) => {
-            cb(null, Date.now() + "__" + Math.random() + "__" + file.originalname);
-        }
-    });
+export const multerCloud = ({ customTypes = multerEnum.image, storeType = StoreEnum.memory }) => {
+    const storage = storeType === StoreEnum.memory
+        ? multer.memoryStorage()
+        : multer.diskStorage({
+            destination: tmpdir,
+            filename: (req, file, cb) => {
+                cb(null, Date.now() + "__" + Math.random() + "__" + file.originalname);
+            }
+        });
     function fileFilter(req, file, cb) {
-        if (customTypes?.includes(file.mimetype)) {
+        if (customTypes.includes(file.mimetype)) {
             cb(null, true);
         }
         else {

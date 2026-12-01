@@ -8,6 +8,13 @@ declare class NotificationService {
             body: string;
         };
     }): Promise<string>;
+    sendNotifications({ tokens, data, }: {
+        tokens: string[];
+        data: {
+            title: string;
+            body: string;
+        };
+    }): Promise<import("firebase-admin/messaging").BatchResponse>;
 }
 declare const _default: NotificationService;
 export default _default;

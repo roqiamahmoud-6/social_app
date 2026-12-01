@@ -58,6 +58,24 @@ export class redisService {
                 await this.redisClient.set(key, value);
         }
     }
+    key(userId) {
+        return `user:FCM:${userId}`;
+    }
+    async addFCM({ userId, FCMToken }) {
+        return await this.redisClient.sAdd(this.key(userId), FCMToken);
+    }
+    async removeFCM({ userId, FCMToken }) {
+        return await this.redisClient.sRem(this.key(userId), FCMToken);
+    }
+    async getFCMs(userId) {
+        return await this.redisClient.sMembers(this.key(userId));
+    }
+    async hasFCMs(userId) {
+        return await this.redisClient.sCard(this.key(userId));
+    }
+    async removeFCMUser(userId) {
+        return await this.redisClient.del(this.key(userId));
+    }
 }
 export default new redisService();
 //# sourceMappingURL=connectionRedis.js.map

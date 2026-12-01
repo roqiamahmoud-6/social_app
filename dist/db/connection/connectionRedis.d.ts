@@ -1,3 +1,4 @@
+import { Types } from "mongoose";
 export declare class redisService {
     private readonly redisClient;
     constructor();
@@ -29,6 +30,18 @@ export declare class redisService {
         value: any;
         ex: number;
     }): Promise<0 | undefined>;
+    key(userId: Types.ObjectId): string;
+    addFCM({ userId, FCMToken }: {
+        userId: Types.ObjectId;
+        FCMToken: string;
+    }): Promise<number>;
+    removeFCM({ userId, FCMToken }: {
+        userId: Types.ObjectId;
+        FCMToken: string;
+    }): Promise<number>;
+    getFCMs(userId: Types.ObjectId): Promise<string[]>;
+    hasFCMs(userId: Types.ObjectId): Promise<number>;
+    removeFCMUser(userId: Types.ObjectId): Promise<number>;
 }
 declare const _default: redisService;
 export default _default;

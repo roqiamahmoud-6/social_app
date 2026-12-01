@@ -19,6 +19,15 @@ class NotificationService {
             },
         });
     }
+    async sendNotifications({ tokens, data, }) {
+        return await getMessaging(this.client).sendEachForMulticast({
+            tokens,
+            notification: {
+                title: data.title,
+                body: data.body,
+            },
+        });
+    }
 }
 export default new NotificationService();
 //# sourceMappingURL=notification.service.js.map

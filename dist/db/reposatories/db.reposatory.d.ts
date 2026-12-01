@@ -7,9 +7,10 @@ export default abstract class dbReposatory<t> {
     }): Promise<import("mongoose").IfAny<t, any, import("mongoose").Document<unknown, {}, t, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<t> & {
         __v: number;
     } & import("mongoose").AddDefaultId<t, {}, import("mongoose").DefaultSchemaOptions>>>;
-    find({ condition, projection }: {
+    find({ condition, projection, options }: {
         condition: QueryFilter<t>;
         projection?: ProjectionType<t>;
+        options?: QueryOptions<t>;
     }): Promise<import("mongoose").IfAny<t, any, import("mongoose").Document<unknown, {}, t, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<t> & {
         __v: number;
     } & import("mongoose").AddDefaultId<t, {}, import("mongoose").DefaultSchemaOptions>> | import("mongoose").ProjectedHydratedDocument<t, import("mongoose").ExclusionProjection<t> & import("mongoose").AnyObject, {}, {}, {}> | import("mongoose").ProjectedHydratedDocument<t, import("mongoose").InclusionProjection<t> & import("mongoose").AnyObject, {}, {}, {}> | null>;
@@ -42,5 +43,22 @@ export default abstract class dbReposatory<t> {
     deleteone({ data }: {
         data: QueryFilter<t>;
     }): Promise<import("mongodb").DeleteResult>;
+    paginate: ({ page, limit, populate, sort, search, }: {
+        page?: number;
+        limit?: number;
+        populate?: any;
+        sort?: any;
+        search?: QueryFilter<t>;
+    }) => Promise<{
+        meta: {
+            currentPage: number;
+            totalPages: number;
+            totalDoc: number;
+            limit: number;
+        };
+        data: import("mongoose").IfAny<t, any, import("mongoose").Document<unknown, {}, t, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<t> & {
+            __v: number;
+        } & import("mongoose").AddDefaultId<t, {}, import("mongoose").DefaultSchemaOptions>>[];
+    }>;
 }
 //# sourceMappingURL=db.reposatory.d.ts.map

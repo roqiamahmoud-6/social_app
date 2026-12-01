@@ -41,7 +41,7 @@ export class s3service {
         const result = await command.done();
         return result.Key;
     }
-    async uploadFiles({ ACL = ObjectCannedACL.private, path = "general", files, storeType, islarge = false }) {
+    async uploadFiles({ ACL = ObjectCannedACL.private, path = "general", files, storeType = StoreEnum.memory, islarge = false }) {
         let keys;
         if (islarge) {
             keys = await Promise.all(files.map((file) => {
