@@ -220,7 +220,7 @@ deleteComment = successResponse(async (req: Request, res: Response, next: NextFu
     }
 
     if (
-        comment.createdBy.toString() !== req.user._id.toString() &&post.createdBy.toString() !== req.user._id.toString()
+        comment.createdBy.toString() !== req.user._id.toString() ||post.createdBy.toString() !== req.user._id.toString()
     ) {
         throw new AppError("you are not allowed to delete this comment", 403);
     }
